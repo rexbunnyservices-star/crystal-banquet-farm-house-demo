@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rexbunnyservices-star.github.io/crystal-banquet-farm-house-demo/sitemap.xml

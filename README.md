@@ -1,0 +1,75 @@
+# THE CRYSTAL BANQUET AND FARM house — demo website
+
+A zero-dependency, responsive, SEO-ready single-page website matching the venue’s public listing. No build step, external scripts, external fonts, tracking, or frameworks.
+
+## Preview locally
+
+```sh
+python -m http.server 8000
+```
+
+Open `http://localhost:8000`.
+
+## Verified source details
+
+Public Google Maps listing checked on 2026-12-10:
+
+- **Name:** THE CRYSTAL BANQUET AND FARM house
+- **Category:** Banquet hall
+- **Rating:** 3.9 from 450 Google reviews
+- **Photos:** 316 on Google Maps
+- **Description:** Spacious wedding venue and banquet hall featuring extensive lawns and catering services for large gatherings.
+- **Address:** JFX9+QXM, NH-24, opp. Pawan hundai, Shahpur, Shahpur Bamheta, Ghaziabad, Uttar Pradesh 201002
+- **Phone:** 088600 78231
+- **Hours:** Open 24 hours
+- **Coordinates:** 28.6490008, 77.4699288
+- **Existing website on listing:** `robustgroup.org` (publicly showing a “coming soon” page when checked)
+- **Review excerpts shown in demo:** verbatim snippets attributed to Amit Kr. Jha, Prashant Nigam, Saleem Saifi, and Sachin Tomar from public Google reviews
+- **Considerations found in reviews:** ample/large-gathering lawn space, decoration, arrangements, food/service; some guests mention tricky parking/steep access; a reviewer mentions 500+ in the lawn; exact capacity and parking need venue confirmation.
+
+Google Maps source:
+https://www.google.com/maps/place/THE+CRYSTAL+BANQUET+AND+FARM+house/@28.6490008,77.4699288,17z/data=!3m1!4b1!4m6!3m5!1s0x390cf1ff86df86a3:0x57f7bbc94fca5e7d!8m2!3d28.6490008!4d77.4699288!16s%2Fg%2F11c206kppg
+
+## Not verified / intentionally not invented
+
+No pricing, package inclusion, menu, dietary options, exact room capacity, outside-catering rule, accommodation, AC guarantee, parking guarantee, shuttle, accessibility certification, or booking workflow is asserted. Event types such as weddings and marriage parties reflect public listing/review language; confirm them with the venue.
+
+## Photos
+
+Real venue photos exposed on the public Google Maps listing. The hero uses a high-resolution wide photo; additional lazy-loaded gallery photos are included. The original hero image is 4192×2359; delivery derivatives are optimized WebP/JPEG. Photo captions avoid claiming which area each image shows when that is not verified.
+
+**Before commercial/public production reuse, obtain permission/license from the venue or photographer.** Google Maps itself states that images may be subject to copyright. This demo is not a determination of image-license rights. The highest-resolution versions served by Google Maps do not by themselves grant permission.
+
+## Performance & accessibility choices
+
+- Static HTML, one small deferred JavaScript enhancement for mobile navigation, one CSS file.
+- No third-party runtime requests; map opens separately in Google Maps.
+- Optimized WebP hero/gallery images; original JPEG hero fallback.
+- Explicit image dimensions, mobile hero derivative, `fetchpriority`, lazy-loaded gallery images.
+- Responsive layouts, readable contrast, keyboard focus styles, skip link, native `<details>`, semantic landmarks, reduced-motion support.
+- Canonical URL, meta descriptions, Open Graph/Twitter cards, JSON-LD `EventVenue`, robots, sitemap, 404 page.
+
+### Local checks (2026-12-10)
+
+- `html-validate`: passed.
+- Browser checks: all hero/gallery images loaded; no console errors; no horizontal overflow; mobile navigation toggles; responsive rendering checked.
+- Lighthouse local mobile run: **Performance 99 · Accessibility 100 · Best Practices 100 · SEO 100**.
+- Lighthouse local metrics: FCP 0.9 s · LCP 1.6 s · CLS 0 · TBT 100 ms · total transferred 110 KiB (initial viewport; lazy-loaded content varies).
+- Cache findings on `localhost` are not representative; re-run Lighthouse against the deployed GitHub Pages URL.
+
+## Deploy to GitHub Pages
+
+Create an empty repository named `crystal-banquet-farm-house-demo`, then:
+
+```sh
+git init
+git add .
+git commit -m "feat: add crystal banquet venue website"
+git remote add origin https://github.com/rexbunnyservices-star/crystal-banquet-farm-house-demo.git
+git push -u origin main
+gh api -X POST repos/rexbunnyservices-star/crystal-banquet-farm-house-demo/pages -f source[branch]=main -f source[path]=/
+```
+
+Published URL: `https://rexbunnyservices-star.github.io/crystal-banquet-farm-house-demo/`
+
+Replace canonical/Open Graph/sitemap URLs if publishing under a different repository, organization, custom domain, or `robustgroup.org`.
