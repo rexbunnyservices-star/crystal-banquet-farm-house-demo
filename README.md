@@ -48,7 +48,7 @@ Real venue photos exposed on the public Google Maps listing. The hero uses a hig
 - Explicit image dimensions, mobile hero derivative, `fetchpriority`, lazy-loaded gallery images.
 - Responsive layouts, readable contrast, keyboard focus styles, skip link, native `<details>`, semantic landmarks, reduced-motion support.
 - Canonical URL, meta descriptions, Open Graph/Twitter cards, JSON-LD `EventVenue`, robots, sitemap, 404 page.
-- Indian-wedding palette: deep burgundy, peacock blue, ruby, coral, ivory, and plum; no gold accents.
+- Minimal Indian-wedding palette: warm white, charcoal, ruby red, coral, ivory, and plum; no gold accents.
 
 ### Checks (2026-12-10)
 

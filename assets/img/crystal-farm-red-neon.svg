@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Crystal Farm red neon logo">
+  <defs>
+    <filter id="red-neon-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation=".9" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="red-face" x1="12" y1="8" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f4a6ae"/>
+      <stop offset=".42" stop-color="#b4233a"/>
+      <stop offset="1" stop-color="#7c1627"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#red-neon-glow)">
+    <path d="M32 5 55 20 46 51 32 59 18 51 9 20Z" fill="#fff" stroke="#b4233a" stroke-width="1.8"/>
+    <path d="M32 12 45 22 38 44 32 49 26 44 19 22Z" fill="url(#red-face)" opacity=".92"/>
+    <path d="M32 12 32 49 19 22Z" fill="#fff" opacity=".16"/>
+    <path d="M32 12 45 22 32 49Z" fill="#000" opacity=".12"/>
+    <path d="M19 22 32 28 45 22M32 28 32 49M32 28 38 44M32 28 26 44" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.1"/>
+  </g>
+  <path d="M22 31h20" stroke="#fff" stroke-opacity=".65" stroke-width="1.4" stroke-linecap="round"/>
+</svg>
