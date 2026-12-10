@@ -36,7 +36,9 @@ No pricing, package inclusion, menu, dietary options, exact room capacity, outsi
 
 ## Photos
 
-Real venue photos exposed on the public Google Maps listing. The hero uses a high-resolution wide photo; additional lazy-loaded gallery photos are included. The original hero image is 4192×2359; delivery derivatives are optimized WebP/JPEG. Photo captions avoid claiming which area each image shows when that is not verified. An original, clearly labeled inspired SVG artwork provides a non-photographic styling direction; it does not imply included décor or a photograph of this venue. (AI image generation was attempted but unavailable because account balance was empty.)
+Real venue photos exposed on the public Google Maps listing. The hero uses a real venue photo; additional lazy-loaded gallery photos are included. The selected hero source is 1920×1080; delivery derivatives are optimized WebP/JPEG. The hero and real-photo gallery were locally refined with contrast, brightness, color, sharpening, and unsharp-mask adjustments; no generative changes were made. Original, unrefined derivatives are retained. Photo captions avoid claiming which area each image shows when that is not verified. An original, clearly labeled inspired SVG artwork provides a non-photographic styling direction; it does not imply included décor or a photograph of this venue.
+
+**Gemini API image generation/editing was attempted** with `gemini-2.5-flash-image`, but the Gemini API returned `429 RESOURCE_EXHAUSTED` because image-model quota was exhausted; no Gemini-generated output is used. Local refinement is not represented as Gemini output. This note does not mean no Gemini API key exists—it means image-generation requests were rejected by quota.
 
 **Before commercial/public production reuse, obtain permission/license from the venue or photographer.** Google Maps itself states that images may be subject to copyright. This demo is not a determination of image-license rights. The highest-resolution versions served by Google Maps do not by themselves grant permission.
 
@@ -53,7 +55,7 @@ Real venue photos exposed on the public Google Maps listing. The hero uses a hig
 ### Checks (2026-12-10)
 
 - `html-validate`: passed.
-- Browser checks: hero, gallery, and inspired images loaded; no console errors; no horizontal overflow; mobile navigation toggles; responsive rendering checked; canonical, JSON-LD, and key content verified.
+- Browser checks: hero, gallery, inspired images, logo, Call, and Book property loaded/rendered; no console errors; no horizontal overflow; mobile navigation toggles; responsive rendering checked; canonical, JSON-LD, and key content verified.
 - **Deployed GitHub Pages Lighthouse mobile run: Performance 100 · Accessibility 100 · Best Practices 100 · SEO 100.**
 - Deployed metrics: FCP 1.2 s · LCP 1.5 s · CLS 0 · TBT 30 ms · speed index 1.8 s · total transferred 89 KiB (initial viewport; lazy-loaded content varies).
 - Local Lighthouse baseline: Performance 100 · Accessibility 100 · Best Practices 100 · SEO 100.
