@@ -104,6 +104,7 @@ h1, h2, h3 {
 }
 .brand span:last-child { display: block; }
 .brand-name {
+  pointer-events: none;
   color: var(--ruby);
   font-weight: 700;
   letter-spacing: .015em;
