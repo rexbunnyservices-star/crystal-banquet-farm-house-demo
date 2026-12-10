@@ -53,9 +53,9 @@ Real venue photos exposed on the public Google Maps listing. The hero uses a hig
 ### Checks (2026-12-10)
 
 - `html-validate`: passed.
-- Browser checks: all hero/gallery images loaded; no console errors; no horizontal overflow; mobile navigation toggles; responsive rendering checked; canonical, JSON-LD, and key content verified.
+- Browser checks: hero, gallery, and inspired images loaded; no console errors; no horizontal overflow; mobile navigation toggles; responsive rendering checked; canonical, JSON-LD, and key content verified.
 - **Deployed GitHub Pages Lighthouse mobile run: Performance 100 · Accessibility 100 · Best Practices 100 · SEO 100.**
-- Deployed metrics: FCP 1.1 s · LCP 1.4 s · CLS 0 · TBT 30 ms · speed index 1.3 s · total transferred 86 KiB (initial viewport; lazy-loaded content varies).
+- Deployed metrics: FCP 1.2 s · LCP 1.5 s · CLS 0 · TBT 50 ms · speed index 1.3 s · total transferred 87 KiB (initial viewport; lazy-loaded content varies).
 - Local Lighthouse baseline: Performance 100 · Accessibility 100 · Best Practices 100 · SEO 100.
 
 ## Deploy to GitHub Pages
