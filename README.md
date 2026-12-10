@@ -57,7 +57,7 @@ Real venue photos exposed on the public Google Maps listing. The hero uses a rea
 - `html-validate`: passed.
 - Browser checks: hero, gallery, inspired images, logo, Call, and Book property loaded/rendered; no console errors; no horizontal overflow; mobile navigation toggles; responsive rendering checked; canonical, JSON-LD, and key content verified.
 - **Deployed GitHub Pages Lighthouse mobile run: Performance 100 · Accessibility 100 · Best Practices 100 · SEO 100.**
-- Deployed metrics: FCP 1.2 s · LCP 1.5 s · CLS 0 · TBT 30 ms · speed index 1.8 s · total transferred 89 KiB (initial viewport; lazy-loaded content varies).
+- Deployed metrics: FCP 1.2 s · LCP 1.6 s · CLS 0 · TBT 20 ms · speed index 1.9 s · total transferred 110 KiB (initial viewport; lazy-loaded content varies).
 - Local Lighthouse baseline: Performance 100 · Accessibility 100 · Best Practices 100 · SEO 100.
 
 ## Deploy to GitHub Pages
