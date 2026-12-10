@@ -49,13 +49,13 @@ Real venue photos exposed on the public Google Maps listing. The hero uses a hig
 - Responsive layouts, readable contrast, keyboard focus styles, skip link, native `<details>`, semantic landmarks, reduced-motion support.
 - Canonical URL, meta descriptions, Open Graph/Twitter cards, JSON-LD `EventVenue`, robots, sitemap, 404 page.
 
-### Local checks (2026-12-10)
+### Checks (2026-12-10)
 
 - `html-validate`: passed.
-- Browser checks: all hero/gallery images loaded; no console errors; no horizontal overflow; mobile navigation toggles; responsive rendering checked.
-- Lighthouse local mobile run: **Performance 99 · Accessibility 100 · Best Practices 100 · SEO 100**.
-- Lighthouse local metrics: FCP 0.9 s · LCP 1.6 s · CLS 0 · TBT 100 ms · total transferred 110 KiB (initial viewport; lazy-loaded content varies).
-- Cache findings on `localhost` are not representative; re-run Lighthouse against the deployed GitHub Pages URL.
+- Browser checks: all hero/gallery images loaded; no console errors; no horizontal overflow; mobile navigation toggles; responsive rendering checked; canonical, JSON-LD, and key content verified.
+- **Deployed GitHub Pages Lighthouse mobile run: Performance 100 · Accessibility 100 · Best Practices 100 · SEO 100.**
+- Deployed metrics: FCP 1.2 s · LCP 1.5 s · CLS 0 · TBT 0 ms · speed index 1.8 s · total transferred 85 KiB (initial viewport; lazy-loaded content varies).
+- Local Lighthouse baseline: Performance 99 · Accessibility 100 · Best Practices 100 · SEO 100.
 
 ## Deploy to GitHub Pages
 
