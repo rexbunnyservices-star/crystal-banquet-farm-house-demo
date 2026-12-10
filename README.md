@@ -1,6 +1,6 @@
 # THE CRYSTAL BANQUET AND FARM house — demo website
 
-A zero-dependency, responsive, SEO-ready single-page website matching the venue’s public listing. No build step, external scripts, external fonts, tracking, or frameworks.
+A zero-dependency, responsive, SEO-ready single-page **Indian-wedding** website matching the venue’s public listing. No build step, external scripts, external fonts, tracking, or frameworks.
 
 ## Preview locally
 
@@ -36,7 +36,7 @@ No pricing, package inclusion, menu, dietary options, exact room capacity, outsi
 
 ## Photos
 
-Real venue photos exposed on the public Google Maps listing. The hero uses a high-resolution wide photo; additional lazy-loaded gallery photos are included. The original hero image is 4192×2359; delivery derivatives are optimized WebP/JPEG. Photo captions avoid claiming which area each image shows when that is not verified.
+Real venue photos exposed on the public Google Maps listing. The hero uses a high-resolution wide photo; additional lazy-loaded gallery photos are included. The original hero image is 4192×2359; delivery derivatives are optimized WebP/JPEG. Photo captions avoid claiming which area each image shows when that is not verified. An original, clearly labeled inspired SVG artwork provides a non-photographic styling direction; it does not imply included décor or a photograph of this venue. (AI image generation was attempted but unavailable because account balance was empty.)
 
 **Before commercial/public production reuse, obtain permission/license from the venue or photographer.** Google Maps itself states that images may be subject to copyright. This demo is not a determination of image-license rights. The highest-resolution versions served by Google Maps do not by themselves grant permission.
 
@@ -48,6 +48,7 @@ Real venue photos exposed on the public Google Maps listing. The hero uses a hig
 - Explicit image dimensions, mobile hero derivative, `fetchpriority`, lazy-loaded gallery images.
 - Responsive layouts, readable contrast, keyboard focus styles, skip link, native `<details>`, semantic landmarks, reduced-motion support.
 - Canonical URL, meta descriptions, Open Graph/Twitter cards, JSON-LD `EventVenue`, robots, sitemap, 404 page.
+- Indian-wedding palette: deep burgundy, peacock blue, ruby, coral, ivory, and plum; no gold accents.
 
 ### Checks (2026-12-10)
 
