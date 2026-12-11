@@ -233,18 +233,26 @@ h1, h2, h3 {
 }
 .hero .eyebrow { color: var(--ruby-light); }
 h1 {
-  max-width: 11ch;
+  max-width: 15ch;
   margin-bottom: 25px;
-  font-size: clamp(3.15rem, 7vw, 6.55rem);
+  font-size: clamp(3rem, 6.4vw, 5.85rem);
 }
 h1 em { color: var(--ruby-light); }
 .hero-copy {
-  max-width: 55ch;
-  margin-bottom: 32px;
-  color: rgba(255, 253, 248, .9);
-  font-size: clamp(1rem, 1.4vw, 1.16rem);
+  max-width: 62ch;
+  margin-bottom: 28px;
+  color: rgba(255, 253, 248, .92);
+  font-size: clamp(1rem, 1.35vw, 1.16rem);
 }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 13px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-bottom: 22px; }
+.hero-trust {
+  max-width: 68ch;
+  margin: 0;
+  color: rgba(255, 253, 248, .72);
+  font-size: .78rem;
+  letter-spacing: .035em;
+}
+.hero-trust::before { content: ""; display: inline-block; width: 24px; height: 1px; margin-right: 10px; vertical-align: middle; background: var(--ruby-light); }
 
 .button {
   display: inline-flex;
