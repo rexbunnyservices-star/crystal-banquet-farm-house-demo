@@ -1,31 +1,202 @@
 (() => {
+  // Mobile navigation
   const toggle = document.querySelector('.nav-toggle');
   const nav = document.querySelector('.site-nav');
-  if (!toggle || !nav) return;
+  if (toggle && nav) {
+    const setOpen = (open) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      nav.classList.toggle('is-open', open);
+    };
 
-  const setOpen = (open) => {
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-    nav.classList.toggle('is-open', open);
+    toggle.addEventListener('click', () => {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+    nav.addEventListener('click', (event) => {
+      if (event.target instanceof HTMLAnchorElement) setOpen(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    const wideScreen = window.matchMedia('(min-width: 761px)');
+    wideScreen.addEventListener('change', (event) => { if (event.matches) setOpen(false); });
+  }
+
+  // English / Hindi language switching. Original English remains available and is never lost.
+  const languageButton = document.querySelector('#language-toggle');
+  if (!languageButton) return;
+
+  const hi = {
+    skip: 'सामग्री पर जाएँ',
+    'nav.spaces': 'स्थान',
+    'nav.events': 'आयोजन',
+    'nav.gallery': 'गैलरी',
+    'nav.inspired': 'प्रेरणा',
+    'nav.reviews': 'समीक्षाएँ',
+    'nav.visit': 'आना',
+    'nav.contact': 'संपर्क',
+    'action.call': 'कॉल',
+    'action.book': 'स्थान बुक करें',
+    'hero.eyebrow': 'भारतीय शादियाँ · विवाह समारोह · भोज · शाहपुर, गाज़ियाबाद',
+    'hero.title': 'एक भारतीय शादी में<br><em>सबके लिए जगह चाहिए।</em>',
+    'hero.copy': 'विस्तृत लॉन, बड़े आयोजनों के लिए कैटरिंग, और आपकी दिन के समारोहों, परिवार, खाने, संगीत और यादों के लिए जगह सहित एक भव्य शादी स्थल और बैंक्वेट हॉल।',
+    'hero.call': 'उपलब्धता जाँचने के लिए कॉल करें',
+    'hero.directions': 'दिशा-निर्देश',
+    'facts.reviews': '450 Google समीक्षाएँ',
+    'facts.openStrong': '24 घं',
+    'facts.open': '24 घंटे खुला',
+    'facts.lawnsStrong': 'लॉन',
+    'facts.lawns': 'विस्तृत स्थान',
+    'facts.cateringStrong': 'कैटरिंग',
+    'facts.catering': 'बड़े आयोजनों के लिए',
+    'about.kicker': 'पूरे परिवार के लिए स्थान',
+    'about.title': 'स्थान विस्तृत है। समारोह आपका ही रह सकता है।',
+    'about.p1': 'क्रिस्टल बैंक्वेट एंड फार्म हाउस एक भव्य शादी स्थल और बैंक्वेट हॉल है, जहाँ बड़े आयोजनों के लिए विस्तृत लॉन और कैटरिंग सेवाएँ हैं।',
+    'about.p2': 'एक भारतीय शादी के लिए, अपने परिवार समारोहों, अनुष्ठानों, भोज, संगीत, सजावट और मेहमानों की सूची लाएँ। NH-24, शाहपुर, गाज़ियाबाद में, शाहपुर बम्हेटा में Pawan Hundai के सामने, पूछें कि कौन से हिस्से एक स्थान साझा कर सकते हैं और किन्हें अलग व्यवस्था चाहिए।',
+    'about.p3': 'यह पृष्ठ सार्वजनिक सूची से है। क्षमता, मेन्यू, आहार विकल्प, कीमत, सजावट, पार्किंग, समय-सारणी और आयोजन समय चुनने से पहले स्थल से बातचीत करने लायक हैं।',
+    'about.glance': 'एक नज़र में',
+    'about.venue': 'स्थल',
+    'about.venueValue': 'बैंक्वेट हॉल',
+    'about.rating': 'रेटिंग',
+    'about.reviews': '450 समीक्षाएँ',
+    'about.photos': 'तस्वीरें',
+    'about.photosValue': 'Google Maps पर 316',
+    'about.access': 'प्रवेश',
+    'about.accessValue': '24 घंटे खुला',
+    'about.source': 'स्रोत: सार्वजनिक Google Maps सूची, 2026-12-10 को जाँची गई। वर्तमान आयोजन विवरण सीधे स्थल से पुष्टि करें।',
+    'spaces.kicker': 'स्थान और सेवाएँ',
+    'spaces.title': 'किस के लिए जगह बनाएँ.',
+    'spaces.intro': 'एक विस्तृत स्थान आपको जो मायने रखता है उसे चुनने देता है, फिर जो व्यवस्था बाकी है उसे जाँचने देता है। यहाँ सार्वजनिक सूची जो पुष्टि करती है।',
+    'space1.title': 'विस्तृत लॉन',
+    'space1.copy': 'शादियों, विवाह समारोहों, सरल समारोहों, परिवार समारोहों और चलने-फिरने के लिए जगह वाले बड़े आयोजनों के लिए हरा बाहरी स्थान। समीक्षक पर्याप्त लॉन स्थान बताते हैं; लेआउट बदलते हैं।',
+    'space2.title': 'बैंक्वेट हॉल',
+    'space2.copy': 'समारोहों, अनुष्ठानों, जश्न और आयोजित आयोजनों के लिए विस्तृत स्थान। कवर्ड-एरिया विकल्प, लेआउट और सटीक कमरों की पुष्टि चाहिए।',
+    'space3.title': 'कैटरिंग',
+    'space3.copy': 'बड़े आयोजनों के लिए कैटरिंग सेवाएँ सूचीबद्ध हैं। विवाह भोज, सीटें या स्टैंडिंग सेवा, शाकाहारी और अन्य आहार जरूरतें, कीमत, खाने की शैली और बाहरी कैटरिंग नियम पूछने लायक हैं।',
+    'space4.title': 'सजावट और सेटअप',
+    'space4.copy': 'सार्वजनिक समीक्षाओं में कर्मचारियों द्वारा सजावट और व्यवस्था का ज़िक्र है। फूल, रंग, मंडप, प्रवेश, टेबल, लाइटिंग, साउंड, सजावट पैकेज और सेटअप जाँचें।',
+    'events.kicker': 'आयोजन',
+    'events.title': 'एक भारतीय शादी के कई क्षण हो सकते हैं। यह स्थान उन्हें समेटने में मदद कर सकता है।',
+    'events.intro': 'कई परिवार एक से ज़्यादा आयोजनों में जश्न मनाते हैं। जो आपके लिए मायने रखता है लाएँ; पहली बातचीत हर क्षण को स्थान, समय-सारणी और पुष्टि सेवा से जोड़ सकती है।',
+    'event1.title': 'मेहंदी और हल्दी',
+    'event1.copy': 'सरल पारिवारिक आयोजन; स्थान, छाया, पानी और सेटअप की पुष्टि करें',
+    'event2.title': 'संगीत',
+    'event2.copy': 'संगीत और पारिवारिक प्रस्तुतियाँ; समय, साउंड और लेआउट की पुष्टि करें',
+    'event3.title': 'विवाह अनुष्ठान',
+    'event3.copy': 'अनुष्ठान और समारोह संभावनाएँ; हर स्थान की क्षमता पुष्टि करें',
+    'event4.title': 'विवाह भोज',
+    'event4.copy': 'सीटिंग या स्टैंडिंग बैंक्वेट विकल्प; मेन्यू और क्षमता पुष्टि करें',
+    'gallery.kicker': 'स्थल की तस्वीरें',
+    'gallery.title': 'अपना दिन कल्पित करने से पहले स्थान देखें।',
+    'gallery.intro': 'सार्वजनिक Google Maps सूची की असली तस्वीरें, स्टॉक नहीं। Google Maps पर सभी 316 देखें; व्यावसायिक उपयोग से पहले इमेज अनुमति जाँचें।',
+    'gallery.viewAll': 'Google Maps पर सभी तस्वीरें देखें',
+    'inspired.caption': 'स्थल का दृश्य · Google Maps की असली तस्वीर',
+    'inspired.kicker': 'एक नज़दीकी दृश्य',
+    'inspired.title': 'स्थान देखें। आगे क्या हो सकता है, कल्पित करें।',
+    'inspired.p1': 'यह असली स्थल की तस्वीर आपको सेटिंग का स्पष्ट अनुभव देती है। यहाँ तस्वीरें जो मौजूद है दिखाती हैं; सटीक लेआउट, सजावट, क्षमता और उपलब्ध स्थान पुष्टि करने होंगे।',
+    'inspired.p2': 'पूछें क्या व्यवस्थित किया जा सकता है—मंडप, फूल, लाइटिंग, सीटिंग, प्रवेश, साउंड, स्क्रीन, टेबल, ड्रैपिंग और सजावट—और क्या आपके आयोजन टीम के साथ आएगा।',
+    'poster.caption': 'मूल न्यूनतम पोस्टर · Gemini output नहीं · कोई असत्यापित आयोजन विवरण नहीं',
+    'poster.kicker': 'रचनात्मक पोस्टर',
+    'poster.title': 'आमंत्रणों के लिए हिन्दी + अंग्रेज़ी शादी मूड।',
+    'poster.intro': 'एक साफ़, प्रिंट करने योग्य पोस्टर डाउनलोड करें। केवल पुष्टि स्थल सेवाएँ हैं; क्षमता, मेन्यू, सजावट समावेश, कीमत, समय-सारणी और तारीख जानबूझकर दावा नहीं की गई है।',
+    'poster.download': 'पोस्टर डाउनलोड करें',
+    'reviews.kicker': 'उनके शब्दों में',
+    'reviews.title': 'अच्छा स्थान। अच्छी व्यवस्था। विवरण बदलते हैं।',
+    'reviews.outOf5': '5 में से',
+    'reviews.meta': '450 समीक्षाएँ · 316 तस्वीरें',
+    'reviews.source': 'Google समीक्षा अंश',
+    'review1.quote': '“अच्छा स्थान, शानदार सजावट और कर्मचारियों द्वारा व्यवस्था।”',
+    'review2.quote': '“बड़े आयोजन के लिए बड़ा स्थान उपलब्ध, अच्छी व्यवस्था।”',
+    'review3.quote': '“लॉन में जगह पर्याप्त है, 500+ लोगों के लिए।”',
+    'review4.quote': '“अच्छा स्थान, खाना और सेवा।”',
+    'reviews.positive': '<strong>बार-बार जो मिलता है:</strong> जगह, व्यवस्था, सजावट, लॉन, खाना और सेवा।',
+    'reviews.check': '<strong>और, निष्पक्ष रूप से, जो जाँचना चाहिए:</strong> कुछ मेहमान पार्किंग या ढलान पहुँच की कठिनाई बताते हैं। पार्किंग, शटल और आगमन मार्ग पूछें। एक समीक्षक लॉन में 500+ का ज़िक्र करता है; स्थान-वार सटीक क्षमता पुष्टि करनी होगी।',
+    'reviews.all': 'सभी Google समीक्षाएँ पढ़ें',
+    'visit.kicker': 'अपना आयोजन योजना बनाएँ',
+    'visit.title': 'देखने आएँ। अपने दिन के बारे में कॉल करें।',
+    'visit.intro': 'एक संक्षिप्त बातचीत शादी समय-सारणी, कौन से समारोहों को स्थान चाहिए, मेहमान संख्या और आपने क्या सोचा है, से शुरू हो सकती है। उपयोगी जानकारी: आरंभ/समाप्ति समय, मेन्यू, आहार, सजावट, पार्किंग, सुलभता और सेटअप।',
+    'visit.call': '088600 78231 पर कॉल करें',
+    'visit.directions': 'दिशा-निर्देश',
+    'address.label': 'पता',
+    'address.value': 'JFX9+QXM, NH-24, opp. Pawan hundai, Shahpur, Shahpur Bamheta, Ghaziabad, Uttar Pradesh 201002',
+    'address.phone': 'फ़ोन',
+    'address.hours': 'समय',
+    'address.hoursValue': '24 घंटे खुला',
+    'address.location': 'स्थान',
+    'address.locationValue': 'NH-24, शाहपुर, गाज़ियाबाद। Pawan hundai के सामने।',
+    'checklist.title': 'एक उपयोगी पहली कॉल',
+    'checklist.1': 'तारीख और आयोजन समय की उपलब्धता',
+    'checklist.2': 'मेहमान संख्या और पसंदीदा स्थान की क्षमता',
+    'checklist.3': 'कैटरिंग मेन्यू, कीमत, आहार विकल्प और सेवा शैली',
+    'checklist.4': 'सजावट, लाइटिंग, साउंड, टेबल, लेआउट और सेटअप',
+    'checklist.5': 'पार्किंग, शटल, ढलान पहुँच और आगमन निर्देश',
+    'faq.kicker': 'पूछने लायक सवाल',
+    'faq.title': 'कोई अंदाज़ा नहीं। बस स्पष्ट अगली कॉल।',
+    'faq1.q': 'क्या स्थल 24 घंटे खुला है?',
+    'faq1.a': 'Google Maps सूची “24 घंटे खुला” कहती है। बुकिंग के लिए आयोजन आरंभ, समाप्ति, सेटअप और सफ़ाई समय पुष्टि करें।',
+    'faq2.q': 'कितने मेहमान आ सकते हैं?',
+    'faq2.a': 'सूची “बड़े आयोजन” कहती है, और समीक्षक विस्तृत लॉन स्थान, लॉन में 500+ का ज़िक्र सहित, बताते हैं। हर स्थान की सटीक क्षमता, लेआउट और कवर्ड-एरिया विकल्प पुष्टि करने होंगे।',
+    'faq3.q': 'क्या कैटरिंग भारतीय शादी मेन्यू के लिए ठीक है?',
+    'faq3.a': 'कैटरिंग सेवाएँ सूचीबद्ध हैं। शाकाहारी और अन्य आहार, क्षेत्रीय मेन्यू, विवाह भोज, कीमत, खाने की गुणवत्ता और बाहरी कैटरिंग की अनुमति सार्वजनिक सूची में नहीं बताई गई है।',
+    'faq4.q': 'क्या मेहंदी, संगीत, अनुष्ठान और समारोह एक स्थल साझा कर सकते हैं?',
+    'faq4.a': 'एक भारतीय शादी में कई आयोजन होते हैं। पुष्टि करें कि कौन से समारोह लॉन या बैंक्वेट हॉल साझा कर सकते हैं, स्थान कैसे बाँटे जाएँ, समय बदलाव और अलग सेटअप/सेवा।',
+    'faq5.q': 'क्या पार्किंग उपलब्ध है?',
+    'faq5.a': 'पार्किंग विवरण पूरी तरह पुष्टि नहीं। कुछ समीक्षक पार्किंग या ढलान पहुँच की कठिनाई बताते हैं। आयोजन से पहले पार्किंग, शटल और आगमन निर्देश पुष्टि करें।',
+    'faq6.q': 'पता क्या है?',
+    'faq6.a': 'JFX9+QXM, NH-24, opp. Pawan hundai, Shahpur, Shahpur Bamheta, Ghaziabad, Uttar Pradesh 201002.',
+    'footer.copy': 'सार्वजनिक Google Maps सूची पर आधारित मिलान विषय डेमो वेबसाइट। जो पुष्टि है उसे चिह्नित किया गया है; वर्तमान आयोजन विवरण सीधे स्थल से पुष्टि करें।',
   };
 
-  toggle.addEventListener('click', () => {
-    setOpen(toggle.getAttribute('aria-expanded') !== 'true');
-  });
+  const i18nElements = Array.from(document.querySelectorAll('[data-i18n]'));
+  const originals = new Map();
+  i18nElements.forEach((element) => originals.set(element, element.innerHTML));
+  const originalTitle = document.title;
+  const originalMetaDescription = document.querySelector('meta[name="description"]')?.getAttribute('content') || '';
+  const originalNavLabel = nav?.getAttribute('aria-label') || 'Primary';
+  const originalToggleLabel = toggle?.getAttribute('aria-label') || 'Open navigation';
+  const originalSkipLabel = document.querySelector('.skip-link')?.getAttribute('href') || '#main';
 
-  nav.addEventListener('click', (event) => {
-    if (event.target instanceof HTMLAnchorElement) setOpen(false);
-  });
+  function applyLanguage(language) {
+    const hindi = language === 'hi';
+    document.documentElement.lang = hindi ? 'hi' : 'en';
+    document.title = hindi ? 'क्रिस्टल फार्म | गाज़ियाबाद में भारतीय शादियाँ' : originalTitle;
 
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-      setOpen(false);
-      toggle.focus();
+    i18nElements.forEach((element) => {
+      const key = element.getAttribute('data-i18n');
+      const translation = key && hindi ? hi[key] : null;
+      element.innerHTML = translation || originals.get(element) || '';
+    });
+
+    const metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) {
+      metaDescription.setAttribute('content', hindi
+        ? 'शाहपुर, गाज़ियाबाद में विस्तृत भारतीय शादी स्थल और बैंक्वेट हॉल। विस्तृत लॉन, बड़े आयोजनों के लिए कैटरिंग, 24 घंटे प्रवेश। कॉल करें।'
+        : originalMetaDescription);
     }
+    if (nav) nav.setAttribute('aria-label', hindi ? 'मुख्य' : originalNavLabel);
+    if (toggle) {
+      const navOpen = toggle.getAttribute('aria-expanded') === 'true';
+      const base = hindi ? (navOpen ? 'नेविगेशन बंद करें' : 'नेविगेशन खोलें') : (navOpen ? 'Close navigation' : originalToggleLabel);
+      toggle.setAttribute('aria-label', base);
+    }
+    const skipLink = document.querySelector('.skip-link');
+    if (skipLink) skipLink.setAttribute('href', originalSkipLabel);
+
+    languageButton.textContent = hindi ? 'English' : 'हिन्दी';
+    languageButton.setAttribute('aria-pressed', String(hindi));
+    languageButton.setAttribute('aria-label', hindi ? 'Switch to English' : 'Switch to Hindi');
+    try { window.localStorage.setItem('crystal-farm-language', hindi ? 'hi' : 'en'); } catch { /* storage can be unavailable */ }
+  }
+
+  languageButton.addEventListener('click', () => {
+    const nextLanguage = document.documentElement.lang === 'hi' ? 'en' : 'hi';
+    applyLanguage(nextLanguage);
   });
 
-  const wideScreen = window.matchMedia('(min-width: 761px)');
-  wideScreen.addEventListener('change', (event) => {
-    if (event.matches) setOpen(false);
-  });
+  let savedLanguage = 'en';
+  try { savedLanguage = window.localStorage.getItem('crystal-farm-language') === 'hi' ? 'hi' : 'en'; } catch { /* storage can be unavailable */ }
+  applyLanguage(savedLanguage);
 })();

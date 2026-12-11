@@ -30,6 +30,8 @@ html {
   color-scheme: light;
 }
 
+html[lang="hi"] body { line-height: 1.78; }
+
 body {
   margin: 0;
   background: var(--cream);
@@ -138,6 +140,18 @@ h1, h2, h3 {
 .site-nav a:not(.nav-cta):hover { color: var(--ruby-text); }
 .header-actions { display: flex; align-items: center; gap: 10px; }
 .header-actions a { text-decoration: none; }
+.language-toggle {
+  min-height: 42px;
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--forest-deep);
+  font-size: .84rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.language-toggle:hover { background: var(--sage); color: var(--ruby-text); }
 .header-actions .nav-cta {
   padding: 11px 19px;
   border-radius: 999px;

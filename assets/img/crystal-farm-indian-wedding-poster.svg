@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1600" viewBox="0 0 1200 1600" role="img" aria-labelledby="title desc">
+  <title id="title">Crystal Farm Indian wedding poster</title>
+  <desc id="desc">A minimal original poster in ivory, red, coral, and plum, with English and Hindi headings. Spacious lawns, banquet hall, and catering for large gatherings.</desc>
+  <rect width="1200" height="1600" fill="#faf9f6"/>
+  <rect x="48" y="48" width="1104" height="1504" fill="none" stroke="#b4233a" stroke-opacity=".28" stroke-width="1.5"/>
+  <g transform="translate(600 230)" fill="none">
+    <circle r="112" stroke="#b4233a" stroke-opacity=".35" stroke-width="1.4"/>
+    <circle r="88" stroke="#c85d55" stroke-opacity=".3" stroke-width="1.4"/>
+    <circle r="62" stroke="#4d2935" stroke-opacity=".24" stroke-width="1.4"/>
+    <path d="M0-88C38-68 54-34 35 0-22-8-32-51 0-88Z" fill="#b4233a" fill-opacity=".18"/>
+    <path d="M0-88C38-68 54-34 35 0-22-8-32-51 0-88Z" fill="#c85d55" fill-opacity=".15" transform="rotate(90)"/>
+    <path d="M0-88C38-68 54-34 35 0-22-8-32-51 0-88Z" fill="#4d2935" fill-opacity=".12" transform="rotate(180)"/>
+    <path d="M0-88C38-68 54-34 35 0-22-8-32-51 0-88Z" fill="#c85d55" fill-opacity=".14" transform="rotate(270)"/>
+    <circle r="17" fill="#b4233a" fill-opacity=".45"/>
+  </g>
+  <text x="600" y="455" text-anchor="middle" fill="#1c1b1a" font-family="Georgia, 'Times New Roman', serif" font-size="88" font-weight="500">Crystal Farm</text>
+  <text x="600" y="525" text-anchor="middle" fill="#b4233a" font-family="Arial, sans-serif" font-size="25" letter-spacing="5">INDIAN WEDDINGS</text>
+  <text x="600" y="690" text-anchor="middle" fill="#1c1b1a" font-family="Arial, sans-serif" font-size="58" font-weight="600">शादी की खुशियाँ, बड़े स्थान में</text>
+  <text x="600" y="775" text-anchor="middle" fill="#5d5a56" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-style="italic">Space for everyone your celebration includes.</text>
+  <g stroke="#b4233a" stroke-opacity=".45" stroke-width="1.4"><path d="M145 875h320M735 875h320"/></g>
+  <g transform="translate(600 875)" fill="none"><circle r="13" stroke="#b4233a"/><path d="M0-13v26M-13 0h26" stroke="#c85d55"/></g>
+  <text x="600" y="1005" text-anchor="middle" fill="#1c1b1a" font-family="Arial, sans-serif" font-size="36" letter-spacing="3">SPACIOUS LAWNS</text>
+  <text x="600" y="1100" text-anchor="middle" fill="#1c1b1a" font-family="Arial, sans-serif" font-size="36" letter-spacing="3">BANQUET HALL</text>
+  <text x="600" y="1195" text-anchor="middle" fill="#1c1b1a" font-family="Arial, sans-serif" font-size="36" letter-spacing="3">CATERING</text>
+  <text x="600" y="1340" text-anchor="middle" fill="#5d5a56" font-family="Arial, sans-serif" font-size="25">Shahpur · Ghaziabad · Uttar Pradesh</text>
+  <text x="600" y="1390" text-anchor="middle" fill="#5d5a56" font-family="Arial, sans-serif" font-size="23">Confirm capacity, menus, décor, schedule, and pricing with the venue.</text>
+  <path d="M170 1460C300 1420 390 1480 500 1445s250-70 390 0 250 70 340 15" fill="none" stroke="#c85d55" stroke-opacity=".35" stroke-width="1.5"/>
+</svg>
