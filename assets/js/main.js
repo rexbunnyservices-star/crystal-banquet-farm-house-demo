@@ -327,5 +327,6 @@
 
   let savedLanguage = 'en';
   try { savedLanguage = window.localStorage.getItem('crystal-farm-language') === 'hi' ? 'hi' : 'en'; } catch { /* storage can be unavailable */ }
-  applyLanguage(savedLanguage);
+  // English is already in the markup, so only rewrite the page when Hindi was saved.
+  if (savedLanguage === 'hi') applyLanguage('hi');
 })();
