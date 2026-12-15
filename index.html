@@ -121,7 +121,7 @@
 
   <header class="site-header" id="top">
     <a class="brand" href="#top">
-      <img class="brand-mark" src="assets/img/crystal-farm-red-neon.svg" width="45" height="45" alt="">
+      <img class="brand-mark" src="assets/img/crystal-farm-crystal.svg" width="45" height="45" alt="">
       <span class="brand-name">Crystal Farm</span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
@@ -150,7 +150,71 @@
         <img src="assets/img/hero-entrance-art.jpg" width="1800" height="1013" alt="Entrance image of THE CRYSTAL BANQUET AND FARM house" fetchpriority="high" decoding="async">
       </picture>
       <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-ornaments" aria-hidden="true">
+        <svg class="hero-toran" viewBox="0 0 1440 84" preserveAspectRatio="xMidYMin slice" focusable="false">
+          <defs>
+            <pattern id="toran-unit" width="120" height="84" patternUnits="userSpaceOnUse">
+              <path d="M0 4 Q 60 18 120 4" fill="none" stroke="#7c1627" stroke-width="1.4"/>
+              <g fill="#2f5d46">
+                <path d="M30 10 C 24 24 24 36 30 46 C 36 36 36 24 30 10Z"/>
+                <path d="M90 10 C 84 24 84 36 90 46 C 96 36 96 24 90 10Z"/>
+              </g>
+              <path d="M30 10 30 46 M90 10 90 46" stroke="#1f3d35" stroke-width=".8" opacity=".7"/>
+              <g transform="translate(60 10)">
+                <path d="M0 0 0 6" stroke="#7c1627" stroke-width="1.2"/>
+                <g fill="#f59e0b">
+                  <circle cx="0" cy="-6" r="4"/><circle cx="5.2" cy="-3" r="4"/><circle cx="5.2" cy="3" r="4"/>
+                  <circle cx="0" cy="6" r="4"/><circle cx="-5.2" cy="3" r="4"/><circle cx="-5.2" cy="-3" r="4"/>
+                </g>
+                <circle cx="0" cy="0" r="4.2" fill="#b45309"/>
+                <circle cx="-1.2" cy="-1.2" r="1.4" fill="#fbbf24"/>
+              </g>
+            </pattern>
+          </defs>
+          <rect width="1440" height="84" fill="url(#toran-unit)"/>
+        </svg>
+        <div class="hero-mandala-wrap">
+          <svg class="hero-mandala" viewBox="0 0 200 200" focusable="false">
+            <defs>
+              <path id="mandala-petal" d="M100 18 C 108 34 108 50 100 64 C 92 50 92 34 100 18Z"/>
+              <path id="mandala-petal-inner" d="M100 52 C 105 60 105 68 100 76 C 95 68 95 60 100 52Z"/>
+            </defs>
+            <g class="mandala-rings">
+              <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width=".8"/>
+              <circle cx="100" cy="100" r="74" fill="none" stroke="currentColor" stroke-width=".6" stroke-dasharray="2 5"/>
+              <circle cx="100" cy="100" r="52" fill="none" stroke="currentColor" stroke-width=".8"/>
+              <circle cx="100" cy="100" r="26" fill="none" stroke="currentColor" stroke-width=".6"/>
+              <circle cx="100" cy="100" r="6" fill="none" stroke="currentColor" stroke-width="1"/>
+              <g fill="none" stroke="currentColor" stroke-width=".8">
+                <use href="#mandala-petal"/>
+                <use href="#mandala-petal" transform="rotate(30 100 100)"/>
+                <use href="#mandala-petal" transform="rotate(60 100 100)"/>
+                <use href="#mandala-petal" transform="rotate(90 100 100)"/>
+                <use href="#mandala-petal" transform="rotate(120 100 100)"/>
+                <use href="#mandala-petal" transform="rotate(150 100 100)"/>
+                <use href="#mandala-petal" transform="rotate(180 100 100)"/>
+                <use href="#mandala-petal" transform="rotate(210 100 100)"/>
+                <use href="#mandala-petal" transform="rotate(240 100 100)"/>
+                <use href="#mandala-petal" transform="rotate(270 100 100)"/>
+                <use href="#mandala-petal" transform="rotate(300 100 100)"/>
+                <use href="#mandala-petal" transform="rotate(330 100 100)"/>
+                <use href="#mandala-petal-inner" transform="rotate(15 100 100)"/>
+                <use href="#mandala-petal-inner" transform="rotate(60 100 100)"/>
+                <use href="#mandala-petal-inner" transform="rotate(105 100 100)"/>
+                <use href="#mandala-petal-inner" transform="rotate(150 100 100)"/>
+                <use href="#mandala-petal-inner" transform="rotate(195 100 100)"/>
+                <use href="#mandala-petal-inner" transform="rotate(240 100 100)"/>
+                <use href="#mandala-petal-inner" transform="rotate(285 100 100)"/>
+                <use href="#mandala-petal-inner" transform="rotate(330 100 100)"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <canvas class="hero-petals"></canvas>
+      </div>
+      <div class="hero-glow" aria-hidden="true"></div>
       <div class="hero-inner">
+        <p class="hero-invocation" lang="hi" aria-hidden="true">॥ शुभ विवाह ॥</p>
         <p class="eyebrow" data-i18n="hero.eyebrow">Welcome · Indian weddings · marriage receptions · Shahpur, Ghaziabad</p>
         <h1 id="hero-title" data-i18n="hero.title">Welcome home.<br><em>Celebrate an Indian wedding with room for everyone.</em></h1>
         <p class="hero-copy" data-i18n="hero.copy">Step into a spacious wedding venue and banquet hall where families, ceremonies, music, feasts, and cherished memories can share the day. Extensive lawns, catering for large gatherings, and thoughtful arrangements make a big celebration feel welcoming.</p>
@@ -160,10 +224,22 @@
         </div>
         <p class="hero-trust" data-i18n="hero.trust">Clear questions · Real venue photos · Confirm details with the venue</p>
         <ul class="hero-facts" aria-label="Venue highlights">
-          <li><strong>3.9</strong><span data-i18n="facts.reviews">450 Google reviews</span></li>
-          <li><strong data-i18n="facts.openStrong">24h</strong><span data-i18n="facts.open">Open 24 hours</span></li>
-          <li><strong data-i18n="facts.lawnsStrong">Lawns</strong><span data-i18n="facts.lawns">Extensive space</span></li>
-          <li><strong data-i18n="facts.cateringStrong">Catering</strong><span data-i18n="facts.catering">For large gatherings</span></li>
+          <li>
+            <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 14.7 8.9 21 9.7 16.4 14.1 17.6 20.4 12 17.3 6.4 20.4 7.6 14.1 3 9.7 9.3 8.9Z"/></svg></span>
+            <strong>3.9</strong><span data-i18n="facts.reviews">450 Google reviews</span>
+          </li>
+          <li>
+            <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.5 2"/></svg></span>
+            <strong data-i18n="facts.openStrong">24h</strong><span data-i18n="facts.open">Open 24 hours</span>
+          </li>
+          <li>
+            <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5C10 5 5 10 5 17c0 1 .2 2 .5 2.5C14 19 19 13 19 5Z"/><path d="M5 19c3-6 7-9 12-12"/></svg></span>
+            <strong data-i18n="facts.lawnsStrong">Lawns</strong><span data-i18n="facts.lawns">Extensive space</span>
+          </li>
+          <li>
+            <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M9 7c0-1 1-1.5 1-2.5M13 7c0-1 1-1.5 1-2.5"/></svg></span>
+            <strong data-i18n="facts.cateringStrong">Catering</strong><span data-i18n="facts.catering">For large gatherings</span>
+          </li>
         </ul>
       </div>
     </section>
@@ -403,7 +479,7 @@
 
   <footer class="site-footer">
     <div>
-      <a class="brand brand-footer" href="#top"><img class="brand-mark" src="assets/img/crystal-farm-red-neon.svg" width="45" height="45" alt=""><span class="brand-name">Crystal Farm</span></a>
+      <a class="brand brand-footer" href="#top"><img class="brand-mark" src="assets/img/crystal-farm-crystal.svg" width="45" height="45" alt=""><span class="brand-name">Crystal Farm</span></a>
       <p data-i18n="footer.copy">A matching-theme demo website based on the public Google Maps listing for THE CRYSTAL BANQUET AND FARM house. What is verified is marked; current event details are best confirmed directly with the venue.</p>
     </div>
     <nav aria-label="Footer">

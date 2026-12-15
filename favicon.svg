@@ -1,5 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Crystal Farm">
+  <defs>
+    <radialGradient id="fav-core" cx="38%" cy="32%" r="72%">
+      <stop offset="0" stop-color="#ffe1e6"/>
+      <stop offset=".35" stop-color="#ff7d92"/>
+      <stop offset=".7" stop-color="#d61f3f"/>
+      <stop offset="1" stop-color="#7a1024"/>
+    </radialGradient>
+  </defs>
   <rect width="64" height="64" rx="14" fill="#ffffff"/>
-  <path d="M32 5 55 20 46 51 32 59 18 51 9 20Z" fill="#fff" stroke="#b4233a" stroke-width="2"/>
-  <path d="M32 12 45 22 38 44 32 49 26 44 19 22Z" fill="#b4233a"/>
+  <path d="M32 7 53 21 45 49 32 57 19 49 11 21Z" fill="#ff2d55" opacity=".28"/>
+  <path d="M32 6 54 20 46 50 32 58 18 50 10 20Z" fill="url(#fav-core)" stroke="#ffc2cc" stroke-opacity=".55" stroke-width=".8"/>
+  <path d="M32 13 44 22 32 27 20 22Z" fill="#ffe3e8" opacity=".8"/>
+  <path d="M20 22 32 27 32 49 27 44Z" fill="#fff" opacity=".18"/>
+  <path d="M44 22 32 27 32 49 37 44Z" fill="#4f0915" opacity=".4"/>
+  <path d="M32 27 32 49" stroke="#ffdbe1" stroke-opacity=".6" stroke-width=".9"/>
 </svg>

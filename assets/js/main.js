@@ -25,11 +25,12 @@
     wideScreen.addEventListener('change', (event) => { if (event.matches) setOpen(false); });
   }
 
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   // Scroll reveals (content stays visible without JavaScript or with reduced motion)
   const revealElements = Array.from(document.querySelectorAll('.reveal'));
   if (revealElements.length) {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion || !('IntersectionObserver' in window)) {
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
       revealElements.forEach((element) => element.classList.add('is-visible'));
     } else {
       document.documentElement.classList.add('js');
@@ -113,6 +114,122 @@
     new IntersectionObserver((entries) => {
       entries.forEach((entry) => mobileActions.classList.toggle('is-visible', !entry.isIntersecting));
     }, { threshold: 0 }).observe(hero);
+  }
+
+  // Hero opening: falling marigold petals and pointer depth
+  const heroSection = document.querySelector('.hero');
+  const petalsCanvas = document.querySelector('.hero-petals');
+  if (heroSection && petalsCanvas && !prefersReducedMotion) {
+    const context = petalsCanvas.getContext('2d');
+    const colors = ['#f59e0b', '#ea580c', '#dc2626', '#fbbf24', '#e11d48'];
+    const petalCount = window.matchMedia('(max-width: 760px)').matches ? 16 : 28;
+    let width = 0;
+    let height = 0;
+    let petals = [];
+    let running = false;
+    let frame = null;
+    let lastTime = 0;
+
+    const spawnPetal = (initial) => ({
+      x: Math.random() * (width || 1),
+      y: initial ? Math.random() * (height || 1) : -20 - Math.random() * 60,
+      size: 4 + Math.random() * 6,
+      speedY: 0.25 + Math.random() * 0.55,
+      sway: 12 + Math.random() * 26,
+      phase: Math.random() * Math.PI * 2,
+      phaseSpeed: 0.004 + Math.random() * 0.008,
+      angle: Math.random() * Math.PI * 2,
+      spin: (Math.random() - 0.5) * 0.02,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      alpha: 0.35 + Math.random() * 0.4,
+    });
+
+    const resizePetals = () => {
+      const rect = heroSection.getBoundingClientRect();
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width;
+      height = rect.height;
+      petalsCanvas.width = Math.round(width * ratio);
+      petalsCanvas.height = Math.round(height * ratio);
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      if (!petals.length) petals = Array.from({ length: petalCount }, () => spawnPetal(true));
+    };
+
+    const drawPetals = (time) => {
+      if (!running) return;
+      const delta = Math.min(time - lastTime || 16, 48);
+      lastTime = time;
+      context.clearRect(0, 0, width, height);
+      petals.forEach((petal) => {
+        petal.y += petal.speedY * delta * 0.06;
+        petal.phase += petal.phaseSpeed * delta * 0.06;
+        petal.angle += petal.spin * delta * 0.06;
+        if (petal.y > height + 24) Object.assign(petal, spawnPetal(false));
+        const x = petal.x + Math.sin(petal.phase) * petal.sway;
+        context.save();
+        context.translate(x, petal.y);
+        context.rotate(petal.angle);
+        context.globalAlpha = petal.alpha;
+        context.fillStyle = petal.color;
+        context.beginPath();
+        context.ellipse(0, 0, petal.size, petal.size * 0.55, 0, 0, Math.PI * 2);
+        context.fill();
+        context.restore();
+      });
+      context.globalAlpha = 1;
+      frame = window.requestAnimationFrame(drawPetals);
+    };
+
+    const startPetals = () => {
+      if (running || document.hidden) return;
+      running = true;
+      lastTime = 0;
+      frame = window.requestAnimationFrame(drawPetals);
+    };
+    const stopPetals = () => {
+      running = false;
+      if (frame) window.cancelAnimationFrame(frame);
+      frame = null;
+    };
+
+    resizePetals();
+    window.addEventListener('resize', resizePetals, { passive: true });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        entries.forEach((entry) => (entry.isIntersecting ? startPetals() : stopPetals()));
+      }, { threshold: 0 }).observe(heroSection);
+    } else {
+      startPetals();
+    }
+    document.addEventListener('visibilitychange', () => (document.hidden ? stopPetals() : startPetals()));
+
+    // Depth: layers drift with the pointer on precise-pointer devices.
+    if (window.matchMedia('(pointer: fine)').matches) {
+      let targetX = 0;
+      let targetY = 0;
+      let currentX = 0;
+      let currentY = 0;
+      let depthFrame = null;
+      const settleDepth = () => {
+        currentX += (targetX - currentX) * 0.08;
+        currentY += (targetY - currentY) * 0.08;
+        heroSection.style.setProperty('--hero-px', currentX.toFixed(3));
+        heroSection.style.setProperty('--hero-py', currentY.toFixed(3));
+        depthFrame = Math.abs(targetX - currentX) > 0.002 || Math.abs(targetY - currentY) > 0.002
+          ? window.requestAnimationFrame(settleDepth)
+          : null;
+      };
+      const aimDepth = (x, y) => {
+        targetX = x;
+        targetY = y;
+        if (!depthFrame) depthFrame = window.requestAnimationFrame(settleDepth);
+      };
+      heroSection.addEventListener('pointermove', (event) => {
+        const rect = heroSection.getBoundingClientRect();
+        aimDepth(((event.clientX - rect.left) / rect.width) * 2 - 1, ((event.clientY - rect.top) / rect.height) * 2 - 1);
+      });
+      heroSection.addEventListener('pointerleave', () => aimDepth(0, 0));
+    }
   }
 
   // English / Hindi language switching. Original English remains available and is never lost.

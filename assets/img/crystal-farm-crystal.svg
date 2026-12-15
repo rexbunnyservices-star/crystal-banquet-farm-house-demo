@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Crystal Farm red crystal logo">
+  <defs>
+    <radialGradient id="cf-core" cx="38%" cy="32%" r="72%">
+      <stop offset="0" stop-color="#ffe1e6"/>
+      <stop offset=".28" stop-color="#ff879b"/>
+      <stop offset=".58" stop-color="#d61f3f"/>
+      <stop offset=".82" stop-color="#96122b"/>
+      <stop offset="1" stop-color="#5c0a19"/>
+    </radialGradient>
+    <linearGradient id="cf-edge" x1="10" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff9fb0"/>
+      <stop offset=".45" stop-color="#c81f3c"/>
+      <stop offset="1" stop-color="#6d0f22"/>
+    </linearGradient>
+    <linearGradient id="cf-table" x1="32" y1="12" x2="32" y2="29" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff0f2"/>
+      <stop offset=".45" stop-color="#ffb3c0"/>
+      <stop offset="1" stop-color="#f2546e"/>
+    </linearGradient>
+    <linearGradient id="cf-left" x1="20" y1="24" x2="31" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff8ea3"/>
+      <stop offset=".55" stop-color="#d42142"/>
+      <stop offset="1" stop-color="#851228"/>
+    </linearGradient>
+    <linearGradient id="cf-right" x1="44" y1="24" x2="34" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b31731"/>
+      <stop offset="1" stop-color="#4f0915"/>
+    </linearGradient>
+    <filter id="cf-glow" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="2.6"/>
+    </filter>
+    <filter id="cf-soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation=".7"/>
+    </filter>
+  </defs>
+
+  <path d="M32 5 55 20 46 51 32 59 18 51 9 20Z" fill="#ff2d55" opacity=".7" filter="url(#cf-glow)"/>
+  <path d="M32 5 55 20 46 51 32 59 18 51 9 20Z" fill="#ff6b87" opacity=".45" filter="url(#cf-soft)"/>
+
+  <path d="M32 5 55 20 46 51 32 59 18 51 9 20Z" fill="url(#cf-edge)" stroke="#ffc2cc" stroke-opacity=".5" stroke-width=".7"/>
+
+  <path d="M32 12 45 22 32 28 19 22Z" fill="url(#cf-table)"/>
+  <path d="M32 12 19 22 9 20 18 11Z" fill="#ff9fb0" opacity=".85"/>
+  <path d="M32 12 45 22 55 20 46 11Z" fill="#a81730" opacity=".9"/>
+
+  <path d="M19 22 32 28 32 49 26 44Z" fill="url(#cf-left)"/>
+  <path d="M45 22 32 28 32 49 38 44Z" fill="url(#cf-right)"/>
+  <path d="M9 20 19 22 32 28 32 49 26 44 18 51Z" fill="#7c1627" opacity=".55"/>
+  <path d="M55 20 45 22 32 28 32 49 38 44 46 51Z" fill="#4f0915" opacity=".65"/>
+
+  <path d="M19 22 32 28 45 22M32 28 32 49M32 28 26 44M32 28 38 44" fill="none" stroke="#ffdbe1" stroke-opacity=".55" stroke-width=".9"/>
+
+  <path d="M22 16 26 14 20 24 16 23Z" fill="#fff" opacity=".5" filter="url(#cf-soft)"/>
+  <path d="M33 30 37 30 34 46Z" fill="#fff" opacity=".18"/>
+
+  <path d="M49 9 50 12.2 53 13.2 50 14.2 49 17.4 48 14.2 45 13.2 48 12.2Z" fill="#fff" opacity=".9"/>
+  <path d="M15 33 15.7 35 17.7 35.7 15.7 36.4 15 38.4 14.3 36.4 12.3 35.7 14.3 35Z" fill="#ffe3e8" opacity=".75"/>
+</svg>
