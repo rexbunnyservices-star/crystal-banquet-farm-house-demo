@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1013" role="img" aria-label="Glowing fine-line outline traced from a public photo of THE CRYSTAL BANQUET AND FARM house">
   <style>
-    path { fill: none; stroke: #f6c46a; stroke-linecap: round; stroke-linejoin: round; }
-    .strong { stroke-width: 2.1; stroke-opacity: .62; animation: draw 3.2s ease-out .4s forwards; }
-    .fine { stroke-width: 1.3; stroke-opacity: .3; animation: draw 4.4s ease-out .9s forwards; }
+    path { fill: none; stroke: #b4233a; stroke-linecap: round; stroke-linejoin: round; }
+    .strong { stroke-width: 2.1; stroke-opacity: .52; animation: draw 3.2s ease-out .4s forwards; }
+    .fine { stroke-width: 1.3; stroke-opacity: .24; animation: draw 4.4s ease-out .9s forwards; }
     @keyframes draw { to { stroke-dashoffset: 0; } }
     @media (prefers-reduced-motion: reduce) { path { animation: none; stroke-dashoffset: 0; } }
   </style>
