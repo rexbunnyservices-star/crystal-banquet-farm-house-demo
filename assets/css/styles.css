@@ -369,11 +369,9 @@ h1 {
   from { transform: rotate(-1.6deg); }
   to { transform: rotate(1.6deg); }
 }
-.hero-lantern { position: absolute; top: 84px; width: 44px; height: auto; }
+.hero-lantern { position: absolute; top: 84px; width: 44px; height: auto; transform-origin: 50% 0; animation: lantern-sway 8s ease-in-out infinite alternate; }
 .hero-lantern--one { right: 10%; }
-.hero-lantern--two { top: 92px; right: 22%; width: 30px; }
-.lantern-sway { transform-box: fill-box; transform-origin: 50% 0; animation: lantern-sway 8s ease-in-out infinite alternate; }
-.hero-lantern--two .lantern-sway { animation-delay: -3s; animation-duration: 6.5s; }
+.hero-lantern--two { top: 92px; right: 22%; width: 30px; animation-delay: -3s; animation-duration: 6.5s; }
 @keyframes lantern-sway {
   from { transform: rotate(-2.2deg); }
   to { transform: rotate(2.2deg); }
@@ -570,8 +568,7 @@ h1 {
 }
 .wedding-divider span { flex: 1; max-width: 220px; height: 1px; background: linear-gradient(90deg, transparent, currentColor); opacity: .3; }
 .wedding-divider span:last-child { background: linear-gradient(90deg, currentColor, transparent); }
-.divider-mandala { width: 52px; height: 52px; opacity: .65; }
-.divider-petals { transform-box: view-box; transform-origin: 50% 50%; animation: mandala-spin 48s linear infinite; }
+.divider-mandala { width: 52px; height: 52px; opacity: .65; animation: mandala-spin 48s linear infinite; }
 
 /* Reviews */
 .reviews-header { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 40px; }
