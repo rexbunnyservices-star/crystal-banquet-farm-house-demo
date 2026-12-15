@@ -37,7 +37,6 @@ html[lang="hi"] body { line-height: 1.78; }
 body {
   margin: 0;
   background-color: var(--cream);
-  background-image: url("../img/mehndi-tile.svg");
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 1rem;
@@ -60,6 +59,21 @@ h1, h2, h3 {
 }
 
 ::selection { background: var(--ruby-light); color: var(--forest-deep); }
+
+/* Animated SVG mandala background */
+.wedding-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.wedding-bg-layer { position: absolute; color: var(--ruby); opacity: .07; will-change: transform; }
+.wedding-bg-layer svg { display: block; width: 100%; height: 100%; }
+.wedding-bg-layer--main { inset: -25%; animation: bg-spin 260s linear infinite; }
+.wedding-bg-layer--side {
+  right: -10%;
+  bottom: -16%;
+  width: min(46vw, 620px);
+  aspect-ratio: 1;
+  opacity: .08;
+  animation: bg-spin 190s linear infinite reverse;
+}
+@keyframes bg-spin { to { transform: rotate(360deg); } }
 
 .skip-link {
   position: fixed;
@@ -826,4 +840,5 @@ details p { max-width: 72ch; padding: 0 46px 24px 0; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+  .wedding-bg-layer { animation: none; }
 }
