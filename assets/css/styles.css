@@ -62,7 +62,7 @@ h1, h2, h3 {
 
 /* Animated SVG mandala background */
 .wedding-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.wedding-bg-layer { position: absolute; color: var(--ruby); opacity: .07; will-change: transform; }
+.wedding-bg-layer { position: absolute; color: var(--ruby); opacity: .09; will-change: transform; }
 .wedding-bg-layer svg { display: block; width: 100%; height: 100%; }
 .wedding-bg-layer--main { inset: -25%; animation: bg-spin 260s linear infinite; }
 .wedding-bg-layer--side {
@@ -70,10 +70,19 @@ h1, h2, h3 {
   bottom: -16%;
   width: min(46vw, 620px);
   aspect-ratio: 1;
-  opacity: .08;
+  opacity: .1;
   animation: bg-spin 190s linear infinite reverse;
 }
+.wedding-bg-layer--dots { inset: 0; opacity: .14; }
+.wedding-bg-layer--dots circle { animation: bg-twinkle 9s ease-in-out infinite; }
+.wedding-bg-layer--dots circle:nth-child(3n) { animation-delay: -2.4s; animation-duration: 11s; }
+.wedding-bg-layer--dots circle:nth-child(3n + 1) { animation-delay: -5.2s; animation-duration: 7.5s; }
+.wedding-bg-layer--dots circle:nth-child(5n) { animation-delay: -7.8s; animation-duration: 13s; }
 @keyframes bg-spin { to { transform: rotate(360deg); } }
+@keyframes bg-twinkle {
+  0%, 100% { opacity: .25; }
+  50% { opacity: 1; }
+}
 
 .skip-link {
   position: fixed;
