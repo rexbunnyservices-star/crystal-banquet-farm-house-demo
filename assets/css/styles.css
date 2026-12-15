@@ -373,6 +373,16 @@ h1 em { color: var(--ruby-light); }
 .hero-petals span:nth-child(18) { left: 63%; animation-delay: -22s; animation-duration: 31s; width: 15px; height: 8px; background: #dc2626; opacity: .2; filter: blur(1.3px); }
 .hero-petals span:nth-child(19) { left: 78%; animation-delay: -9s; animation-duration: 25s; width: 17px; height: 9px; background: #f59e0b; opacity: .2; filter: blur(1.5px); }
 .hero-petals span:nth-child(20) { left: 90%; animation-delay: -17s; animation-duration: 30s; width: 13px; height: 8px; background: #fbbf24; opacity: .24; filter: blur(1.1px); }
+.hero-petals span:nth-child(21) { left: 8%; animation-delay: -6s; animation-duration: 13s; width: 4px; height: 3px; background: #fbbf24; opacity: .35; }
+.hero-petals span:nth-child(22) { left: 26%; animation-delay: -14s; animation-duration: 11s; width: 3px; height: 2px; background: #f59e0b; opacity: .3; }
+.hero-petals span:nth-child(23) { left: 55%; animation-delay: -2s; animation-duration: 12s; width: 5px; height: 3px; background: #e11d48; opacity: .35; }
+.hero-petals span:nth-child(24) { left: 84%; animation-delay: -18s; animation-duration: 14s; width: 4px; height: 3px; background: #fbbf24; opacity: .3; }
+.hero-petals span:nth-child(25) { left: 11%; animation-delay: -5s; animation-duration: 24s; width: 26px; height: 14px; background: #dc2626; opacity: .32; }
+.hero-petals span:nth-child(26) { left: 42%; animation-delay: -17s; animation-duration: 27s; width: 30px; height: 16px; background: #f59e0b; opacity: .28; }
+.hero-petals span:nth-child(27) { left: 70%; animation-delay: -9s; animation-duration: 22s; width: 22px; height: 12px; background: #e11d48; opacity: .3; }
+.hero-petals span:nth-child(28) { left: 50%; animation-delay: -3s; animation-duration: 15s; width: 12px; height: 7px; background: #fbbf24; opacity: .5; }
+.hero-petals span:nth-child(29) { left: 88%; animation-delay: -11s; animation-duration: 17s; width: 14px; height: 8px; background: #ea580c; opacity: .45; }
+.hero-petals span:nth-child(30) { left: 33%; animation-delay: -20s; animation-duration: 19s; width: 10px; height: 6px; background: #f59e0b; opacity: .5; }
 @keyframes petal-fall {
   0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
   30% { transform: translate3d(24px, 420px, 0) rotate(120deg) scale(.95); }
@@ -402,6 +412,21 @@ h1 em { color: var(--ruby-light); }
   0%, 100% { opacity: 0; transform: scale(.4); }
   45% { opacity: .9; transform: scale(1); }
   60% { opacity: .35; transform: scale(.7); }
+}
+.hero-rangoli {
+  position: absolute;
+  bottom: 0;
+  width: clamp(140px, 18vw, 240px);
+  height: auto;
+  color: #f4d9dc;
+  opacity: .28;
+  animation: rangoli-breathe 9s ease-in-out infinite;
+}
+.hero-rangoli--left { left: 0; }
+.hero-rangoli--right { right: 0; transform: scaleX(-1); }
+@keyframes rangoli-breathe {
+  0%, 100% { opacity: .22; }
+  50% { opacity: .38; }
 }
 .hero-glow {
   position: absolute;
@@ -555,6 +580,21 @@ h1 em { color: var(--ruby-light); }
 .inspired-copy { color: var(--muted); }
 .inspired-copy h2 { color: var(--ink); }
 .inspired-copy p + p { margin-top: 18px; }
+
+/* Wedding ornament divider */
+.wedding-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  width: min(var(--max), calc(100% - 40px));
+  margin: 0 auto;
+  color: var(--ruby-text);
+}
+.wedding-divider span { flex: 1; max-width: 220px; height: 1px; background: linear-gradient(90deg, transparent, currentColor); opacity: .3; }
+.wedding-divider span:last-child { background: linear-gradient(90deg, currentColor, transparent); }
+.divider-mandala { width: 52px; height: 52px; opacity: .65; }
+.divider-petals { transform-box: view-box; transform-origin: 50% 50%; animation: mandala-spin 48s linear infinite; }
 
 /* Reviews */
 .reviews-header { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 40px; }
@@ -721,6 +761,7 @@ details p { max-width: 72ch; padding: 0 46px 24px 0; color: var(--muted); }
   .hero-mandala { opacity: .12; }
   .fairy-lights { padding: 0 6px; }
   .diya-row { width: min(220px, 76%); }
+  .hero-rangoli { display: none; }
   h1 { max-width: 12ch; }
   .intro-grid, .visit-grid, .inspired-grid { grid-template-columns: 1fr; }
   .reviews-header { align-items: stretch; flex-direction: column; }
