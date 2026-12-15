@@ -357,11 +357,11 @@ h1 {
   height: 58%;
   object-fit: cover;
   object-position: 62% 42%;
-  opacity: .55;
+  opacity: .68;
   pointer-events: none;
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .3) 32%, #000 64%);
   mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .3) 32%, #000 64%);
-  filter: drop-shadow(0 0 4px rgba(180, 35, 58, .16));
+  filter: drop-shadow(0 0 5px rgba(224, 138, 30, .28));
 }
 .hero-mandala { display: block; width: 100%; height: auto; color: var(--ruby); opacity: .1; animation: mandala-spin 160s linear infinite; }
 @keyframes mandala-spin { to { transform: rotate(360deg); } }
