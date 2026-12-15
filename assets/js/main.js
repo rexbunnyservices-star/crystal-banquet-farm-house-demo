@@ -25,6 +25,96 @@
     wideScreen.addEventListener('change', (event) => { if (event.matches) setOpen(false); });
   }
 
+  // Scroll reveals (content stays visible without JavaScript or with reduced motion)
+  const revealElements = Array.from(document.querySelectorAll('.reveal'));
+  if (revealElements.length) {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      revealElements.forEach((element) => element.classList.add('is-visible'));
+    } else {
+      document.documentElement.classList.add('js');
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+      revealElements.forEach((element) => revealObserver.observe(element));
+    }
+  }
+
+  // Highlight the navigation link for the section in view
+  const navLinks = Array.from(document.querySelectorAll('.site-nav a[href^="#"]'));
+  const navSections = navLinks
+    .map((link) => ({ link, section: document.querySelector(link.getAttribute('href')) }))
+    .filter((pair) => pair.section);
+  if (navSections.length && 'IntersectionObserver' in window) {
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        navSections.forEach((pair) => pair.link.removeAttribute('aria-current'));
+        const active = navSections.find((pair) => pair.section === entry.target);
+        if (active) active.link.setAttribute('aria-current', 'true');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    navSections.forEach((pair) => sectionObserver.observe(pair.section));
+  }
+
+  // Gallery photo viewer
+  const lightbox = document.querySelector('#gallery-lightbox');
+  const galleryOpeners = Array.from(document.querySelectorAll('.gallery-open'));
+  if (lightbox && galleryOpeners.length) {
+    const lightboxImage = lightbox.querySelector('#lightbox-image');
+    const lightboxCaption = lightbox.querySelector('#lightbox-caption');
+    const photos = galleryOpeners.map((button) => {
+      const image = button.querySelector('img');
+      return {
+        src: image?.getAttribute('src') || '',
+        alt: image?.getAttribute('alt') || '',
+        width: image?.getAttribute('width') || '',
+        height: image?.getAttribute('height') || '',
+        caption: button.closest('figure')?.querySelector('figcaption')?.textContent || '',
+      };
+    });
+    let currentIndex = 0;
+    let opener = null;
+    const showPhoto = (index) => {
+      currentIndex = (index + photos.length) % photos.length;
+      const photo = photos[currentIndex];
+      lightboxImage.src = photo.src;
+      lightboxImage.alt = photo.alt;
+      lightboxImage.setAttribute('width', photo.width);
+      lightboxImage.setAttribute('height', photo.height);
+      lightboxCaption.textContent = `${photo.caption} · ${currentIndex + 1} / ${photos.length}`;
+    };
+    galleryOpeners.forEach((button, index) => {
+      button.addEventListener('click', () => {
+        opener = button;
+        showPhoto(index);
+        lightbox.showModal();
+      });
+    });
+    lightbox.querySelector('.lightbox-close')?.addEventListener('click', () => lightbox.close());
+    lightbox.querySelector('.lightbox-prev')?.addEventListener('click', () => showPhoto(currentIndex - 1));
+    lightbox.querySelector('.lightbox-next')?.addEventListener('click', () => showPhoto(currentIndex + 1));
+    lightbox.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') { event.preventDefault(); showPhoto(currentIndex - 1); }
+      if (event.key === 'ArrowRight') { event.preventDefault(); showPhoto(currentIndex + 1); }
+    });
+    lightbox.addEventListener('click', (event) => { if (event.target === lightbox) lightbox.close(); });
+    lightbox.addEventListener('close', () => { opener?.focus(); opener = null; });
+  }
+
+  // Mobile quick actions appear after the hero
+  const mobileActions = document.querySelector('.mobile-actions');
+  const hero = document.querySelector('.hero');
+  if (mobileActions && hero && 'IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => {
+      entries.forEach((entry) => mobileActions.classList.toggle('is-visible', !entry.isIntersecting));
+    }, { threshold: 0 }).observe(hero);
+  }
+
   // English / Hindi language switching. Original English remains available and is never lost.
   const languageButton = document.querySelector('#language-toggle');
   if (!languageButton) return;
@@ -94,6 +184,7 @@
     'gallery.title': 'अपना दिन कल्पित करने से पहले स्थान देखें।',
     'gallery.intro': 'सार्वजनिक Google Maps सूची की असली तस्वीरें, स्टॉक नहीं। Google Maps पर सभी 316 देखें; व्यावसायिक उपयोग से पहले इमेज अनुमति जाँचें।',
     'gallery.viewAll': 'Google Maps पर सभी तस्वीरें देखें',
+    'gallery.photoCaption': 'स्थल तस्वीर · Google Maps',
     'inspired.caption': 'स्थल का दृश्य · Google Maps की असली तस्वीर',
     'inspired.kicker': 'एक नज़दीकी दृश्य',
     'inspired.title': 'स्थान देखें। आगे क्या हो सकता है, कल्पित करें।',
@@ -103,7 +194,7 @@
     'cloudflare.kicker': 'रचनात्मक दिशा',
     'cloudflare.title': 'आपके दिन के लिए फूलों का माहौल।',
     'cloudflare.intro': 'भारतीय शादी की शैली से प्रेरित मूल AI-जनित फूलों की मंडला कलाकृति। यह रचनात्मक चित्र है, इस स्थल की तस्वीर नहीं; फूल, सजावट, लाइटिंग, लेआउट और उपलब्धता स्थल से पुष्टि करें।',
-    'poster.caption': 'मूल न्यूनतम पोस्टर · Gemini output नहीं · कोई असत्यापित आयोजन विवरण नहीं',
+    'poster.caption': 'मूल न्यूनतम पोस्टर · केवल डिज़ाइन · कोई असत्यापित आयोजन विवरण नहीं',
     'poster.kicker': 'रचनात्मक पोस्टर',
     'poster.title': 'आमंत्रणों के लिए हिन्दी + अंग्रेज़ी शादी मूड।',
     'poster.intro': 'एक साफ़, प्रिंट करने योग्य पोस्टर डाउनलोड करें। केवल पुष्टि स्थल सेवाएँ हैं; क्षमता, मेन्यू, सजावट समावेश, कीमत, समय-सारणी और तारीख जानबूझकर दावा नहीं की गई है।',
