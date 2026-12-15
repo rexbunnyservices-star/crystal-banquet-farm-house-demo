@@ -73,11 +73,7 @@ h1, h2, h3 {
   opacity: .1;
   animation: bg-spin 190s linear infinite reverse;
 }
-.wedding-bg-layer--dots { inset: 0; opacity: .14; }
-.wedding-bg-layer--dots circle { animation: bg-twinkle 9s ease-in-out infinite; }
-.wedding-bg-layer--dots circle:nth-child(3n) { animation-delay: -2.4s; animation-duration: 11s; }
-.wedding-bg-layer--dots circle:nth-child(3n + 1) { animation-delay: -5.2s; animation-duration: 7.5s; }
-.wedding-bg-layer--dots circle:nth-child(5n) { animation-delay: -7.8s; animation-duration: 13s; }
+
 @keyframes bg-spin { to { transform: rotate(360deg); } }
 @keyframes bg-twinkle {
   0%, 100% { opacity: .25; }
@@ -397,15 +393,15 @@ h1 {
 .hero-petals span:nth-child(8) { left: 86%; animation-delay: -11s; animation-duration: 22s; width: 7px; height: 5px; background: #fbbf24; opacity: .3; }
 .hero-petals span:nth-child(9) { left: 92%; animation-delay: -6s; animation-duration: 16s; background: #dc2626; opacity: .26; }
 .hero-petals span:nth-child(10) { left: 97%; animation-delay: -14s; animation-duration: 25s; width: 9px; height: 6px; background: #f59e0b; opacity: .3; }
-.hero-petals span:nth-child(11) { left: 5%; animation-delay: -10s; animation-duration: 27s; width: 18px; height: 10px; background: #f59e0b; opacity: .26; filter: blur(1px); }
+.hero-petals span:nth-child(11) { left: 5%; animation-delay: -10s; animation-duration: 27s; width: 18px; height: 10px; background: #f59e0b; opacity: .26; }
 .hero-petals span:nth-child(12) { left: 27%; animation-delay: -3s; animation-duration: 13s; width: 4px; height: 3px; background: #fbbf24; opacity: .4; }
-.hero-petals span:nth-child(13) { left: 54%; animation-delay: -18s; animation-duration: 24s; width: 24px; height: 13px; background: #dc2626; opacity: .24; filter: blur(1.4px); }
+.hero-petals span:nth-child(13) { left: 54%; animation-delay: -18s; animation-duration: 24s; width: 24px; height: 13px; background: #dc2626; opacity: .24; }
 .hero-petals span:nth-child(14) { left: 73%; animation-delay: -8s; animation-duration: 15s; width: 5px; height: 3px; background: #e11d48; opacity: .42; }
-.hero-petals span:nth-child(15) { left: 88%; animation-delay: -21s; animation-duration: 30s; width: 20px; height: 11px; background: #fbbf24; opacity: .22; filter: blur(1.2px); }
+.hero-petals span:nth-child(15) { left: 88%; animation-delay: -21s; animation-duration: 30s; width: 20px; height: 11px; background: #fbbf24; opacity: .22; }
 .hero-petals span:nth-child(16) { left: 15%; animation-delay: -7s; animation-duration: 19s; width: 8px; height: 5px; background: #ea580c; opacity: .36; }
 .hero-petals span:nth-child(17) { left: 41%; animation-delay: -15s; animation-duration: 22s; width: 14px; height: 8px; background: #f59e0b; opacity: .3; }
 .hero-petals span:nth-child(18) { left: 63%; animation-delay: -2s; animation-duration: 12s; width: 3px; height: 2px; background: #fbbf24; opacity: .35; }
-.hero-petals span:nth-child(19) { left: 81%; animation-delay: -19s; animation-duration: 26s; width: 16px; height: 9px; background: #e11d48; opacity: .26; filter: blur(.9px); }
+.hero-petals span:nth-child(19) { left: 81%; animation-delay: -19s; animation-duration: 26s; width: 16px; height: 9px; background: #e11d48; opacity: .26; }
 .hero-petals span:nth-child(20) { left: 95%; animation-delay: -11s; animation-duration: 18s; width: 6px; height: 4px; background: #dc2626; opacity: .38; }
 @keyframes petal-fall {
   0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
