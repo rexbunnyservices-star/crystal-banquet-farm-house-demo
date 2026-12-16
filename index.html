@@ -431,39 +431,90 @@
         </svg>
         <div class="hero-couple">
           <svg viewBox="0 0 170 150" focusable="false">
+            <defs>
+              <linearGradient id="g-sherwani" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fffdf6"/>
+                <stop offset=".6" stop-color="#f3e9d2"/>
+                <stop offset="1" stop-color="#d9c9a3"/>
+              </linearGradient>
+              <linearGradient id="g-turban" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#e0425c"/>
+                <stop offset="1" stop-color="#8d1f33"/>
+              </linearGradient>
+              <radialGradient id="g-skin" cx="35%" cy="30%" r="80%">
+                <stop offset="0" stop-color="#c98f63"/>
+                <stop offset="1" stop-color="#8a5a3b"/>
+              </radialGradient>
+              <linearGradient id="g-lehenga" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#d21f3c"/>
+                <stop offset=".55" stop-color="#b4233a"/>
+                <stop offset="1" stop-color="#7c1627"/>
+              </linearGradient>
+              <linearGradient id="g-dupatta" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#e11d48"/>
+                <stop offset="1" stop-color="#9f1239"/>
+              </linearGradient>
+            </defs>
             <ellipse cx="85" cy="120" rx="66" ry="22" fill="#f6c46a" opacity=".12"/>
-            <g class="groom">
-              <path d="M49 40 Q 49 22 68 22 Q 87 22 87 40 Q 87 47 80 49 L 56 49 Q 49 47 49 40Z" fill="#b4233a"/>
-              <path d="M68 22 L68 11" stroke="#b4233a" stroke-width="2"/>
-              <circle cx="68" cy="9" r="3" fill="#e08a1e"/>
-              <circle cx="68" cy="56" r="9.5" fill="#8a5a3b"/>
-              <rect x="64" y="63" width="8" height="6" fill="#8a5a3b"/>
-              <path d="M56 69 L80 69 L89 122 L47 122 Z" fill="#1f3d35"/>
-              <path d="M64 69 L72 69 L77 122 L67 122 Z" fill="#e08a1e"/>
-              <path d="M56 74 L43 104" stroke="#1f3d35" stroke-width="7" stroke-linecap="round"/>
-              <path d="M80 74 L93 104" stroke="#1f3d35" stroke-width="7" stroke-linecap="round"/>
-              <g fill="#e08a1e"><circle cx="68" cy="84" r="1.6"/><circle cx="68" cy="96" r="1.6"/><circle cx="68" cy="108" r="1.6"/></g>
-              <rect x="54" y="122" width="9" height="20" rx="3" fill="#1c1b1a"/>
-              <rect x="71" y="122" width="9" height="20" rx="3" fill="#1c1b1a"/>
-            </g>
-            <g class="bride" transform="translate(8 0)">
-              <path d="M103 32 Q 88 38 88 60 L 94 96 L 128 96 L 134 60 Q 134 38 119 32Z" fill="#e11d48" opacity=".9"/>
-              <circle cx="111" cy="46" r="8" fill="#8a5a3b"/>
-              <path d="M111 33 L111 40" stroke="#e08a1e" stroke-width="2"/>
-              <circle cx="111" cy="33" r="2" fill="#b4233a"/>
-              <path d="M100 58 L122 58 L127 86 L 95 86 Z" fill="#8d1f33"/>
-              <path d="M95 86 L127 86 L142 142 L80 142 Z" fill="#b4233a"/>
-              <path d="M95 86 L127 86 L142 142 L80 142 Z" fill="none" stroke="#e08a1e" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="3 5"/>
-              <g fill="#e08a1e">
-                <circle cx="111" cy="62" r="2.2"/>
-                <circle cx="103" cy="70" r="1.6"/><circle cx="119" cy="70" r="1.6"/>
-                <circle cx="111" cy="78" r="1.6"/>
-              </g>
-              <path class="dupatta dupatta--left" d="M97 60 Q 86 88 93 118" stroke="#e11d48" stroke-width="6" fill="none" stroke-linecap="round"/>
-              <path class="dupatta dupatta--right" d="M125 60 Q 136 88 129 118" stroke="#e11d48" stroke-width="6" fill="none" stroke-linecap="round"/>
-            </g>
             <ellipse class="ground-shadow couple-shadow" cx="85" cy="144" rx="60" ry="5" fill="#1c1b1a"/>
-            <path d="M88 66 Q 85 76 82 68" stroke="#f59e0b" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <g class="groom">
+              <path d="M46 120 44 140 54 140 54 120Z" fill="#f3e9d2"/>
+              <path d="M58 120 58 140 68 140 66 120Z" fill="#e8dcc0"/>
+              <path d="M38 140 56 140 58 145 36 145Z" fill="#5b3a24"/>
+              <path d="M60 140 78 140 80 145 58 145Z" fill="#4a2e1c"/>
+              <path d="M44 64 76 64 84 122 36 122Z" fill="url(#g-sherwani)"/>
+              <path d="M47 70 35 102" stroke="#efe4c9" stroke-width="8" stroke-linecap="round"/>
+              <path d="M73 70 85 102" stroke="#efe4c9" stroke-width="8" stroke-linecap="round"/>
+              <circle cx="34" cy="104" r="4" fill="#a9754f"/>
+              <circle cx="86" cy="104" r="4" fill="#a9754f"/>
+              <path d="M60 64 70 64 76 122 66 122Z" fill="#b4233a"/>
+              <path d="M60 64 70 64 76 122 66 122Z" fill="none" stroke="#e08a1e" stroke-width="1.2"/>
+              <g fill="#e08a1e"><circle cx="63" cy="80" r="1.8"/><circle cx="64" cy="92" r="1.8"/><circle cx="65" cy="104" r="1.8"/></g>
+              <path d="M52 64 60 74 68 64Z" fill="#8d1f33"/>
+              <path d="M48 66 Q 60 78 72 66" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+              <path d="M48 66 Q 60 78 72 66" fill="none" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="2 3"/>
+              <rect x="56" y="56" width="8" height="9" fill="#a9754f"/>
+              <path d="M51 44 Q 51 37 60 37 Q 69 37 69 44 L 69 53 Q 69 60 60 60 Q 51 60 51 53Z" fill="url(#g-skin)"/>
+              <path d="M51 44 Q 51 37 60 37 Q 69 37 69 44 L 68 45 Q 60 40 52 45Z" fill="#2b1a12"/>
+              <path d="M40 37 Q 40 18 60 18 Q 80 18 80 37 L 77 43 Q 60 35 43 43Z" fill="url(#g-turban)"/>
+              <path d="M43 43 Q 60 35 77 43 L 75 47 Q 60 40 45 47Z" fill="#e08a1e"/>
+              <path d="M60 18 60 10" stroke="#e08a1e" stroke-width="1.5"/>
+              <circle cx="60" cy="9" r="2" fill="#e08a1e"/>
+              <path d="M60 16 Q 67 10 69 3 Q 62 7 58 13Z" fill="#f6c46a" opacity=".9"/>
+            </g>
+            <g class="bride">
+              <path d="M96 34 Q 82 46 84 72 L 90 104 142 104 148 72 Q 150 46 136 34 Q 116 25 96 34Z" fill="url(#g-dupatta)" opacity=".95"/>
+              <path d="M96 34 Q 82 46 84 72 L 90 104 142 104 148 72 Q 150 46 136 34" fill="none" stroke="#e08a1e" stroke-width="1.4" stroke-opacity=".7"/>
+              <path d="M100 86 132 86 146 142 86 142Z" fill="url(#g-lehenga)"/>
+              <path d="M100 86 116 86 106 142 92 142Z" fill="#fff" opacity=".08"/>
+              <path d="M86 142 146 142" stroke="#e08a1e" stroke-width="3"/>
+              <g fill="#e08a1e" opacity=".55">
+                <circle cx="100" cy="104" r="1.4"/><circle cx="116" cy="100" r="1.4"/><circle cx="132" cy="106" r="1.4"/>
+                <circle cx="94" cy="122" r="1.4"/><circle cx="110" cy="118" r="1.4"/><circle cx="126" cy="124" r="1.4"/>
+                <circle cx="138" cy="120" r="1.4"/><circle cx="102" cy="136" r="1.4"/><circle cx="120" cy="134" r="1.4"/>
+                <circle cx="136" cy="136" r="1.4"/>
+              </g>
+              <path d="M104 62 128 62 132 86 100 86Z" fill="#8d1f33"/>
+              <path d="M104 62 128 62 132 86 100 86Z" fill="none" stroke="#e08a1e" stroke-opacity=".6" stroke-width="1"/>
+              <path class="dupatta dupatta--left" d="M100 60 Q 92 92 98 126" fill="none" stroke="url(#g-dupatta)" stroke-width="7" stroke-linecap="round"/>
+              <path d="M100 60 Q 92 92 98 126" fill="none" stroke="#e08a1e" stroke-width="1.2" stroke-dasharray="2 4"/>
+              <path class="dupatta dupatta--right" d="M130 60 Q 138 92 132 126" fill="none" stroke="url(#g-dupatta)" stroke-width="7" stroke-linecap="round"/>
+              <path d="M130 60 Q 138 92 132 126" fill="none" stroke="#e08a1e" stroke-width="1.2" stroke-dasharray="2 4"/>
+              <rect x="112" y="56" width="8" height="8" fill="#a9754f"/>
+              <path d="M107 44 Q 107 37 116 37 Q 125 37 125 44 L 125 54 Q 125 61 116 61 Q 107 61 107 54Z" fill="url(#g-skin)"/>
+              <path d="M107 44 Q 107 34 116 34 Q 125 34 125 44 Q 121 38 116 38 Q 111 38 107 44Z" fill="#2b1a12"/>
+              <path d="M116 30 116 37" stroke="#e08a1e" stroke-width="1.4"/>
+              <circle cx="116" cy="29" r="2.2" fill="#e08a1e"/>
+              <circle cx="116" cy="45" r="1.3" fill="#b4233a"/>
+              <circle cx="105" cy="50" r="1.8" fill="#e08a1e"/>
+              <circle cx="127" cy="50" r="1.8" fill="#e08a1e"/>
+              <path d="M108 62 Q 116 69 124 62" fill="none" stroke="#e08a1e" stroke-width="1.6"/>
+              <circle cx="116" cy="69" r="2" fill="#e08a1e"/>
+              <path d="M106 64 Q 116 76 126 64" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+              <path d="M106 64 Q 116 76 126 64" fill="none" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="2 3"/>
+              <circle cx="98" cy="126" r="2" fill="#e08a1e"/>
+              <circle cx="132" cy="126" r="2" fill="#e08a1e"/>
+            </g>
           </svg>
         </div>
         <div class="hero-peacock">

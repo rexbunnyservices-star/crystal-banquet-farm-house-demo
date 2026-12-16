@@ -402,7 +402,7 @@ h1 {
   position: absolute;
   top: 42%;
   right: 16%;
-  width: clamp(220px, 22vw, 344px);
+  width: clamp(275px, 27.5vw, 430px);
   transform: translateY(-50%);
   filter: drop-shadow(0 14px 22px rgba(28, 27, 26, .16));
   animation: couple-breathe 6s ease-in-out infinite;
