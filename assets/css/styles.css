@@ -541,6 +541,8 @@ h1 {
 .hero-inner > :nth-child(5) { animation-delay: .4s; }
 .hero-inner > :nth-child(6) { animation-delay: .5s; }
 .hero-inner > :nth-child(7) { animation-delay: .58s; }
+.hero-inner > .hero-title-wrap { animation: none; }
+.hero-title-wrap h1 { animation: hero-rise .9s cubic-bezier(.2, .7, .2, 1) .2s both; }
 
 /* Editorial sections */
 .section {
@@ -807,28 +809,30 @@ details p { max-width: 72ch; padding: 0 46px 24px 0; color: var(--muted); }
   .hero-lantern,
   .hero-couple-outline,
   .hero-window { display: none; }
-  .hero-inner { padding-top: 260px; }
+  .hero-title-wrap { position: relative; padding-right: 88px; }
+  .hero-title-wrap h1 { max-width: none; }
   .hero-couple {
     display: block;
-    top: 132px;
-    right: auto;
-    left: 38%;
-    width: 140px;
-    transform: translate(-50%, -50%);
+    top: 0;
+    right: 0;
+    left: auto;
+    width: clamp(64px, 8vw, 78px);
+    transform: none;
   }
   .hero-peacock {
     display: block;
-    top: 142px;
-    right: auto;
-    left: 72%;
-    width: 84px;
-    transform: translate(-50%, -50%);
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    width: clamp(64px, 8.5vw, 86px);
+    transform: none;
     animation: peacock-mobile-bob 3.2s ease-in-out infinite;
   }
 }
 @keyframes peacock-mobile-bob {
-  0%, 100% { transform: translate(-50%, -50%) rotate(0deg); }
-  50% { transform: translate(-50%, calc(-50% - 4px)) rotate(1.2deg); }
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(1.2deg) translateY(-3px); }
 }
 
 @media (max-width: 1040px) {
