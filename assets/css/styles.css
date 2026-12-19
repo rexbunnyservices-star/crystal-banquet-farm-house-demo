@@ -816,7 +816,7 @@ details p { max-width: 72ch; padding: 0 46px 24px 0; color: var(--muted); }
     top: 0;
     right: 0;
     left: auto;
-    width: clamp(64px, 8vw, 78px);
+    width: 66px;
     transform: none;
   }
   .hero-peacock {
@@ -825,10 +825,15 @@ details p { max-width: 72ch; padding: 0 46px 24px 0; color: var(--muted); }
     right: 0;
     bottom: 0;
     left: auto;
-    width: clamp(64px, 8.5vw, 86px);
+    width: 66px;
     transform: none;
     animation: peacock-mobile-bob 3.2s ease-in-out infinite;
   }
+}
+@media (max-width: 480px) {
+  .hero-title-wrap { padding-right: clamp(88px, calc(100vw - 240px), 140px); }
+  .hero-couple { width: clamp(88px, calc(100vw - 240px), 140px); }
+  .hero-peacock { width: clamp(75px, calc((100vw - 240px) * 0.85), 119px); }
 }
 @keyframes peacock-mobile-bob {
   0%, 100% { transform: rotate(0deg); }
