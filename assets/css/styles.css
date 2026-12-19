@@ -414,6 +414,17 @@ h1 {
   50% { translate: 14px -14px; rotate: 2.4deg; }
   75% { rotate: 0deg; }
 }
+.hero-window {
+  position: absolute;
+  top: 39%;
+  right: 8.5%;
+  width: clamp(330px, 34vw, 500px);
+  height: auto;
+  transform: translateY(-50%);
+  color: var(--ruby-text);
+  opacity: .34;
+  pointer-events: none;
+}
 .hero-couple-outline {
   position: absolute;
   top: 40%;
@@ -435,7 +446,7 @@ h1 {
   position: absolute;
   top: 67%;
   right: 1%;
-  width: clamp(220px, 22vw, 340px);
+  width: clamp(187px, 18.7vw, 289px);
   height: auto;
   transform: translateY(-50%);
   filter: drop-shadow(0 14px 22px rgba(28, 27, 26, .18));
@@ -796,6 +807,7 @@ details p { max-width: 72ch; padding: 0 46px 24px 0; color: var(--muted); }
   .hero-lantern,
   .hero-couple,
   .hero-couple-outline,
+  .hero-window,
   .hero-peacock { display: none; }
 }
 
